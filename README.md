@@ -30,11 +30,14 @@ Optional variables can be exported in the shell or loaded with Node's --env-file
 
 - GITHUB_TOKEN supplies GitHub API access and is required for the explicit draft-publishing command.
 - OPENAI_API_KEY is an example provider credential. Other providers use their documented environment variables.
+- NVIDIA_API_KEY enables the NVIDIA hosted Chat Completions integration.
 - SONAR_TOKEN is used when reading a private SonarQube Cloud quality gate.
 - SONAR_REGION can be EU or US. The default is EU.
 - OMEGA_HOME can select Omega's local data directory. RepoNight defaults it to the state directory.
 
 Use --model provider:model to select a configured Omega provider. The default is echo. Use --sonar-project PROJECT_KEY to read an existing cloud quality gate. This does not run a Sonar analysis or configure a cloud project.
+
+For NVIDIA, use `--model nvidia:deepseek-ai/deepseek-v4.1-flash`. The adapter sends the model ID to NVIDIA's hosted endpoint. The hosted alias may change its underlying checkpoint. Load the key from your local environment or an ignored environment file. The adapter disables automatic retries and limits a request to 120 seconds.
 
 ## How the code is organized
 
