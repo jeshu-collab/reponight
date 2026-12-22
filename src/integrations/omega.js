@@ -7,13 +7,20 @@ import {
 
 export function createPlanningProvider(model, env = process.env) {
   if (model === 'echo') return new EchoModelProvider();
-  if (model.startsWith('nvidia:')) {
-    const modelId = model.slice('nvidia:'.length);
-    if (!modelId) throw new Error('NVIDIA model ID is required');
-    if (!env.NVIDIA_API_KEY?.trim()) throw new Error('NVIDIA_API_KEY is required');
+  const hosted = {
+    nvidia: { name: 'NVIDIA', key: 'NVIDIA_API_KEY', url: 'https://integrate.api.nvidia.com/v1' },
+    nebius: { name: 'Nebius', key: 'NEBIUS_API_KEY', url: 'https://api.tokenfactory.nebius.com/v1' },
+  };
+  const separator = model.indexOf(':');
+  const providerName = separator > 0 ? model.slice(0, separator) : '';
+  const provider = Object.hasOwn(hosted, providerName) ? hosted[providerName] : null;
+  if (provider) {
+    const modelId = model.slice(separator + 1);
+    if (!modelId) throw new Error(provider.name + ' model ID is required');
+    if (!env[provider.key]?.trim()) throw new Error(provider.key + ' is required');
     return chatCompletionsModel({
-      id: model, model: modelId, apiKey: env.NVIDIA_API_KEY,
-      baseUrl: 'https://integrate.api.nvidia.com/v1',
+      id: model, model: modelId, apiKey: env[provider.key],
+      baseUrl: provider.url,
       retry: false, totalTimeoutMs: 120000,
     });
   }

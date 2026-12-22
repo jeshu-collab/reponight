@@ -31,6 +31,7 @@ Optional variables can be exported in the shell or loaded with Node's --env-file
 - GITHUB_TOKEN supplies GitHub API access and is required for the explicit draft-publishing command.
 - OPENAI_API_KEY is an example provider credential. Other providers use their documented environment variables.
 - NVIDIA_API_KEY enables the NVIDIA hosted Chat Completions integration.
+- NEBIUS_API_KEY enables the Nebius Token Factory Chat Completions integration.
 - SONAR_TOKEN is used when reading a private SonarQube Cloud quality gate.
 - SONAR_REGION can be EU or US. The default is EU.
 - OMEGA_HOME can select Omega's local data directory. RepoNight defaults it to the state directory.
@@ -38,6 +39,8 @@ Optional variables can be exported in the shell or loaded with Node's --env-file
 Use --model provider:model to select a configured Omega provider. The default is echo. Use --sonar-project PROJECT_KEY to read an existing cloud quality gate. This does not run a Sonar analysis or configure a cloud project.
 
 For NVIDIA GLM 5.3 Flash, use `--model nvidia:z-ai/glm-5.3-flash`. The adapter sends the model ID to NVIDIA's hosted endpoint. Load the key from your local environment or an ignored environment file. The adapter disables automatic retries and limits a request to 120 seconds.
+
+For Nebius GLM 5.3 Flash, use `--model nebius:zai-org/GLM-5.3-Flash` with `NEBIUS_API_KEY`. Nebius and NVIDIA credentials are specific to their respective endpoints.
 
 ## How the code is organized
 
