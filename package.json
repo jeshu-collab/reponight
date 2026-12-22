@@ -1,0 +1,21 @@
+{
+  "name": "reponight",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "start": "node bin/reponight.js",
+    "demo": "node bin/reponight.js --local fixtures/demo-repo",
+    "shift": "node bin/night-shift.js",
+    "publish-proposal": "node bin/publish.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "type": "module"
+}

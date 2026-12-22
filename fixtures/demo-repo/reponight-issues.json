@@ -1,0 +1,9 @@
+[
+  {
+    "number": 1,
+    "title": "Clarify the add function documentation",
+    "body": "The signature in README.md differs from src/math.js.",
+    "labels": ["documentation"],
+    "url": "local:issue/1"
+  }
+]
