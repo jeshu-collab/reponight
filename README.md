@@ -37,7 +37,7 @@ Optional variables can be exported in the shell or loaded with Node's --env-file
 
 Use --model provider:model to select a configured Omega provider. The default is echo. Use --sonar-project PROJECT_KEY to read an existing cloud quality gate. This does not run a Sonar analysis or configure a cloud project.
 
-For NVIDIA, use `--model nvidia:deepseek-ai/deepseek-v4.1-flash`. The adapter sends the model ID to NVIDIA's hosted endpoint. The hosted alias may change its underlying checkpoint. Load the key from your local environment or an ignored environment file. The adapter disables automatic retries and limits a request to 120 seconds.
+For NVIDIA GLM 5.3 Flash, use `--model nvidia:z-ai/glm-5.3-flash`. The adapter sends the model ID to NVIDIA's hosted endpoint. Load the key from your local environment or an ignored environment file. The adapter disables automatic retries and limits a request to 120 seconds.
 
 ## How the code is organized
 

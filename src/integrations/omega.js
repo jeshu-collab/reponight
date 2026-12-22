@@ -12,7 +12,7 @@ export function createPlanningProvider(model, env = process.env) {
     if (!modelId) throw new Error('NVIDIA model ID is required');
     if (!env.NVIDIA_API_KEY?.trim()) throw new Error('NVIDIA_API_KEY is required');
     return chatCompletionsModel({
-      id: 'nvidia', model: modelId, apiKey: env.NVIDIA_API_KEY,
+      id: model, model: modelId, apiKey: env.NVIDIA_API_KEY,
       baseUrl: 'https://integrate.api.nvidia.com/v1',
       retry: false, totalTimeoutMs: 120000,
     });

@@ -6,6 +6,6 @@ test('NVIDIA planning requires an explicit model and local credential', () => {
   assert.throws(() => createPlanningProvider('nvidia:', {}), /model ID/);
   assert.throws(() => createPlanningProvider('nvidia:example', {}), /NVIDIA_API_KEY/);
   const provider = createPlanningProvider('nvidia:example', { NVIDIA_API_KEY: 'test-only' });
-  assert.equal(provider.id, 'nvidia');
+  assert.equal(provider.id, 'nvidia:example');
   assert.equal(createPlanningProvider('echo', {}).id, 'echo');
 });
