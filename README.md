@@ -42,6 +42,23 @@ For NVIDIA GLM 5.3 Flash, use `--model nvidia:z-ai/glm-5.3-flash`. The adapter s
 
 For Nebius GLM 5.3 Flash, use `--model nebius:zai-org/GLM-5.3-Flash` with `NEBIUS_API_KEY`. Nebius and NVIDIA credentials are specific to their respective endpoints.
 
+For a live Tirion proposal with Nebius, add the following to Tirion's user settings and make `NEBIUS_API_KEY` available to the process. The Chat Completions setting selects the endpoint used in the verified workflow.
+
+```toml
+[model_profiles.nebius-glm]
+provider_profile = "nebius-compatible"
+base_model = "zai-org/GLM-5.3-Flash"
+
+[roles]
+build = "nebius-glm"
+
+[provider_profiles.nebius-compatible]
+service = "openai_compatible"
+base_url = "https://api.tokenfactory.nebius.com/v1"
+wire_api = "chat"
+authentication = { primary = { source = "environment", name = "NEBIUS_API_KEY" } }
+```
+
 ## How the code is organized
 
 ### Entry points and orchestration
