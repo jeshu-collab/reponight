@@ -81,3 +81,46 @@ test('short shift records real elapsed time and completes', async t => {
   assert.equal(state.completedRuns, 1);
   assert.ok(state.elapsedMs >= 360);
 });
+
+test('contribution proposals run tests in an isolated worktree', async t => {
+  const { directory, source, root } = await setup(t);
+  await writeFile(join(source, 'package.json'), JSON.stringify({
+    private: true, type: 'module', scripts: { test: 'node --test' },
+  }));
+  await mkdir(join(source, 'tests'));
+  await writeFile(join(source, 'tests', 'clamp.test.js'), [
+    "import test from 'node:test';",
+    "import assert from 'node:assert/strict';",
+    "import { clamp } from '../src/math.js';",
+    "test('clamp bounds a value', () => assert.equal(clamp(8, 1, 5), 5));",
+  ].join('\n'));
+  await writeFile(join(source, 'reponight-issues.json'), JSON.stringify([{
+    number: 1, title: 'Add clamp to src/math.js', body: 'Export clamp from src/math.js.',
+  }]));
+  await command('git', ['init', '-b', 'main'], source);
+  await command('git', ['add', '.'], source);
+  await command('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-m', 'Fixture'], source);
+  const tools = join(directory, 'bin');
+  await mkdir(tools);
+  const fake = join(tools, 'tirion');
+  await writeFile(fake, [
+    '#!/usr/bin/python3',
+    'import json',
+    'from pathlib import Path',
+    "path = Path('src/math.js')",
+    "path.write_text(path.read_text() + '\\nexport function clamp(value, min, max) { return Math.min(Math.max(value, min), max); }\\n')",
+    "print(json.dumps({'outcome': {'status': 'completed'}, 'final_text': 'Added clamp'}))",
+  ].join('\n'));
+  await chmod(fake, 0o755);
+  const oldPath = process.env.PATH;
+  process.env.PATH = tools + ':' + oldPath;
+  try {
+    const options = { ...config(source), workflow: 'contribution', issue: 1, tirion: true, checkout: source, test: true };
+    const result = await runNight({ root, config: options, runId: 'contribution-test' });
+    const workflow = result.report.workflows.contribution;
+    assert.equal(workflow.status, 'succeeded', workflow.error);
+    assert.equal(workflow.result.proposal.tests.status, 'PASSED');
+    assert.ok(!(await readFile(join(source, 'src', 'math.js'), 'utf8')).includes('function clamp'));
+    assert.ok((await readFile(join(workflow.result.proposal.directory, 'src', 'math.js'), 'utf8')).includes('function clamp'));
+  } finally { process.env.PATH = oldPath; }
+});
